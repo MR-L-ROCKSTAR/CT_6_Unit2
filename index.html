@@ -1,0 +1,1281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Unit 2: School Life – Class Test Trainer (Grade 6)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f0fdfa;
+      color: #1e293b;
+    }
+    .tab-btn.active {
+      background-color: #0d9488;
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(13, 148, 136, 0.25);
+    }
+    .fade-in {
+      animation: fadeIn 0.25s ease-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    /* Custom scrollbar for horizontal nav on small screens */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Top Header & Live Progress Bar -->
+  <header class="bg-teal-700 text-white shadow-md sticky top-0 z-30">
+    <div class="max-w-5xl mx-auto px-4 py-3 sm:py-4">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+        <div class="flex items-center gap-3">
+          <div class="bg-white/20 p-2 rounded-xl text-2xl leading-none">🏫</div>
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-teal-200">Grade 6 English • Unit 2</span>
+            <h1 class="text-lg sm:text-xl font-extrabold tracking-tight">School Life: Class Test Trainer</h1>
+          </div>
+        </div>
+
+        <!-- Overall Score Pill -->
+        <div class="flex items-center gap-3 bg-teal-800/80 px-3.5 py-2 rounded-xl border border-teal-600/60 self-start sm:self-auto">
+          <div class="text-xs sm:text-sm font-medium text-teal-100">
+            Your Points: <span id="total-score" class="font-extrabold text-white text-base">0</span> / <span id="total-max" class="font-semibold">45</span>
+          </div>
+          <div class="w-24 sm:w-28 bg-teal-950 rounded-full h-2.5 overflow-hidden">
+            <div id="total-progress-bar" class="bg-amber-400 h-2.5 rounded-full transition-all duration-500" style="width: 0%"></div>
+          </div>
+          <span id="total-percent" class="text-xs font-bold text-amber-300">0%</span>
+        </div>
+      </div>
+
+      <!-- Navigation Tabs -->
+      <nav aria-label="Practice Sections" class="mt-3 flex gap-2 overflow-x-auto no-scrollbar pb-1">
+        <button onclick="switchTab('listening')" id="tab-listening" class="tab-btn active whitespace-nowrap px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition bg-teal-800/60 text-teal-100 hover:bg-teal-600">
+          🎧 1. Listening
+        </button>
+        <button onclick="switchTab('vocab')" id="tab-vocab" class="tab-btn whitespace-nowrap px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition bg-teal-800/60 text-teal-100 hover:bg-teal-600">
+          📚 2. Vocabulary
+        </button>
+        <button onclick="switchTab('goingto')" id="tab-goingto" class="tab-btn whitespace-nowrap px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition bg-teal-800/60 text-teal-100 hover:bg-teal-600">
+          🔮 3. going-to Future
+        </button>
+        <button onclick="switchTab('past')" id="tab-past" class="tab-btn whitespace-nowrap px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition bg-teal-800/60 text-teal-100 hover:bg-teal-600">
+          ⏪ 4. Simple Past
+        </button>
+        <button onclick="switchTab('writing')" id="tab-writing" class="tab-btn whitespace-nowrap px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition bg-teal-800/60 text-teal-100 hover:bg-teal-600">
+          ✍️ 5. Write Longer Texts
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Toast / Message Box (Replaces alert()) -->
+  <div id="toast-box" class="fixed bottom-4 right-4 z-50 hidden max-w-sm bg-slate-900 text-white px-4 py-3 rounded-2xl shadow-xl border border-slate-700 text-sm font-medium flex items-center gap-2.5">
+    <span id="toast-icon">💡</span>
+    <span id="toast-text">Message</span>
+  </div>
+
+  <!-- Main Content Container -->
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 py-6 space-y-6">
+
+    <!-- ========================================================= -->
+    <!-- MODULE 1: LISTENING COMPREHENSION                         -->
+    <!-- ========================================================= -->
+    <section id="sec-listening" class="module-section fade-in space-y-6">
+      <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-teal-100">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+          <h2 class="text-xl font-extrabold text-teal-900">1. Listening Comprehension 🎧</h2>
+          <span class="text-xs font-bold bg-teal-100 text-teal-800 px-3 py-1 rounded-full">8 Points Total</span>
+        </div>
+        <p class="text-slate-600 text-sm sm:text-base">
+          Listen to two dialogues about school life at Plymstock. You can listen at <strong>Normal</strong> speed or <strong>Slow</strong> speed. Then answer the questions!
+        </p>
+      </div>
+
+      <!-- Track 1 -->
+      <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-teal-600">Audio 1 • Part A</span>
+            <h3 class="text-lg font-bold text-slate-800">On the Way to School &amp; Musical Auditions</h3>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button onclick="playAudio(1, 0.98)" class="px-3.5 py-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs sm:text-sm font-bold flex items-center gap-1.5 shadow-sm transition">
+              ▶️ Play (Normal)
+            </button>
+            <button onclick="playAudio(1, 0.72)" class="px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs sm:text-sm font-bold flex items-center gap-1.5 shadow-sm transition">
+              🐢 Play (Slow)
+            </button>
+            <button onclick="stopAudio()" class="px-3 py-2 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-700 text-xs sm:text-sm font-bold transition">
+              ⏹️ Stop
+            </button>
+            <button onclick="toggleTranscript(1)" class="px-3 py-2 rounded-xl border border-slate-300 hover:bg-slate-50 text-slate-700 text-xs sm:text-sm font-semibold transition">
+              📄 Show/Hide Text
+            </button>
+          </div>
+        </div>
+
+        <div id="audio-status-1" class="hidden text-xs font-semibold text-teal-700 bg-teal-50 px-3 py-2 rounded-xl">
+          🔊 Reading dialogue aloud... Listen carefully!
+        </div>
+
+        <!-- Optional Transcript Fallback -->
+        <div id="transcript-1" class="hidden bg-slate-50 border border-slate-200 rounded-xl p-4 text-sm text-slate-700 space-y-1.5 leading-relaxed">
+          <p class="text-xs font-bold uppercase text-slate-400 mb-1">Dialogue Text (Read only if you need help):</p>
+          <p><strong>Sam:</strong> Hi Lucy! Hi Leo! Sorry, I didn't hear the doorbell. I still have my earphones in!</p>
+          <p><strong>Lucy:</strong> Guess what! I'm going to sing a Queen song at the auditions today.</p>
+          <p><strong>Sam:</strong> What auditions?</p>
+          <p><strong>Lucy:</strong> At the School Show Club. They're going to do a musical this year: <em>We Will Rock You</em>! The auditions are after school at 4 pm in the auditorium. I'm a bit nervous.</p>
+          <p><strong>Sam:</strong> You have a great voice! Look at Leo—he's dancing! Leo, you should come to the auditions with Lucy.</p>
+          <p><strong>Sam:</strong> I'm not going to join a new club. I'm going to stay with basketball, and Justin is going to start basketball too.</p>
+        </div>
+
+        <!-- Questions for Audio 1 -->
+        <div id="listening-q1-container" class="space-y-3 pt-1"></div>
+      </div>
+
+      <!-- Track 2 -->
+      <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-teal-600">Audio 2 • Plymstock School Day</span>
+            <h3 class="text-lg font-bold text-slate-800">A Day at Plymstock &amp; Weekend Plans</h3>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button onclick="playAudio(2, 0.98)" class="px-3.5 py-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs sm:text-sm font-bold flex items-center gap-1.5 shadow-sm transition">
+              ▶️ Play (Normal)
+            </button>
+            <button onclick="playAudio(2, 0.72)" class="px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs sm:text-sm font-bold flex items-center gap-1.5 shadow-sm transition">
+              🐢 Play (Slow)
+            </button>
+            <button onclick="stopAudio()" class="px-3 py-2 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-700 text-xs sm:text-sm font-bold transition">
+              ⏹️ Stop
+            </button>
+            <button onclick="toggleTranscript(2)" class="px-3 py-2 rounded-xl border border-slate-300 hover:bg-slate-50 text-slate-700 text-xs sm:text-sm font-semibold transition">
+              📄 Show/Hide Text
+            </button>
+          </div>
+        </div>
+
+        <div id="audio-status-2" class="hidden text-xs font-semibold text-teal-700 bg-teal-50 px-3 py-2 rounded-xl">
+          🔊 Reading dialogue aloud... Listen carefully!
+        </div>
+
+        <div id="transcript-2" class="hidden bg-slate-50 border border-slate-200 rounded-xl p-4 text-sm text-slate-700 space-y-1.5 leading-relaxed">
+          <p class="text-xs font-bold uppercase text-slate-400 mb-1">Dialogue Text (Read only if you need help):</p>
+          <p><strong>Maya:</strong> Hi! Welcome to Plymstock School. Every morning, students get ready for school and put on their school uniform.</p>
+          <p><strong>Maya:</strong> First, we queue in front of the classroom till the teacher arrives. At registration, the teacher calls out our names to check who is at school.</p>
+          <p><strong>Maya:</strong> We have five lessons every day. At lunchtime, we go to the canteen. Our canteen is called The Galley. Today I had pizza, and it was great!</p>
+          <p><strong>Maya:</strong> After school today, Sam and Justin aren't going to have fish and chips. They're going to have a pizza! And on Saturday, I'm going to phone Abby and watch a film.</p>
+        </div>
+
+        <div id="listening-q2-container" class="space-y-3 pt-1"></div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- MODULE 2: VOCABULARY                                      -->
+    <!-- ========================================================= -->
+    <section id="sec-vocab" class="module-section hidden fade-in space-y-6">
+      <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-teal-100">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+          <h2 class="text-xl font-extrabold text-teal-900">2. Unit 2 Vocabulary 📚</h2>
+          <span class="text-xs font-bold bg-teal-100 text-teal-800 px-3 py-1 rounded-full">14 Points Total</span>
+        </div>
+        <p class="text-slate-600 text-sm sm:text-base">
+          Practice the most important words from Unit 2: school life words, <strong>-er</strong> person words, and tricky word pairs!
+        </p>
+      </div>
+
+      <!-- Part 2A: Clickable Word Bank Gap-Fill -->
+      <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200 space-y-4">
+        <h3 class="text-lg font-bold text-slate-800">Part A: School Life Words (Click a word, then click a blank!)</h3>
+        <p class="text-xs sm:text-sm text-slate-500">Tip: Click a word in the blue box first, then click the empty line in a sentence.</p>
+
+        <!-- Word Bank -->
+        <div id="vocab-word-bank" class="flex flex-wrap gap-2 p-3.5 bg-sky-50 border border-sky-200 rounded-xl"></div>
+
+        <!-- Sentences -->
+        <div id="vocab-gap-list" class="space-y-3"></div>
+
+        <div class="pt-2 flex flex-wrap gap-3">
+          <button onclick="checkVocabGaps()" class="px-5 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-bold text-sm shadow-sm transition">
+            ✅ Check Part A
+          </button>
+          <button onclick="resetVocabGaps()" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-sm transition">
+            🔄 Reset Words
+          </button>
+        </div>
+      </div>
+
+      <!-- Part 2B: Verb -> Person (-er) -->
+      <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="text-lg font-bold text-slate-800">Part B: Make a Person Word (verb + -er)</h3>
+          <span class="text-xs font-semibold bg-amber-100 text-amber-800 px-3 py-1 rounded-full">Watch out for double letters! (run → runner)</span>
+        </div>
+        <div id="vocab-er-list" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+        <button onclick="checkVocabEr()" class="px-5 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-bold text-sm shadow-sm transition">
+          ✅ Check Part B
+        </button>
+      </div>
+
+      <!-- Part 2C: Tricky Pairs (scared/scary, tall/large, mine/ours, get) -->
+      <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200 space-y-4">
+        <h3 class="text-lg font-bold text-slate-800">Part C: Tricky Pairs (Choose the right word!)</h3>
+        <div id="vocab-pairs-list" class="space-y-3"></div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- MODULE 3: GRAMMAR - GOING-TO FUTURE                       -->
+    <!-- ========================================================= -->
+    <section id="sec-goingto" class="module-section hidden fade-in space-y-6">
+      <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-teal-100 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 class="text-xl font-extrabold text-teal-900">3. Grammar: going-to Future 🔮</h2>
+          <span class="text-xs font-bold bg-teal-100 text-teal-800 px-3 py-1 rounded-full">10 Points Total</span>
+        </div>
+        <p class="text-slate-600 text-sm sm:text-base">
+          We use <strong>going to</strong> when we talk about <strong>plans</strong> for the future.
+        </p>
+
+        <!-- Easy Visual Rule Box -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 bg-teal-50/80 border border-teal-200 rounded-xl p-4 text-sm">
+          <div class="bg-white p-3 rounded-xl border border-teal-100">
+            <span class="text-xs font-extrabold uppercase text-emerald-600">➕ Positive (+)</span>
+            <p class="mt-1 font-medium text-slate-700">I <strong>am going to</strong> sing.</p>
+            <p class="font-medium text-slate-700">He/She <strong>is going to</strong> dance.</p>
+            <p class="font-medium text-slate-700">We/They <strong>are going to</strong> play.</p>
+          </div>
+          <div class="bg-white p-3 rounded-xl border border-teal-100">
+            <span class="text-xs font-extrabold uppercase text-rose-600">➖ Negative (–)</span>
+            <p class="mt-1 font-medium text-slate-700">I<strong>'m not going to</strong> join.</p>
+            <p class="font-medium text-slate-700">She <strong>isn't going to</strong> come.</p>
+            <p class="font-medium text-slate-700">They <strong>aren't going to</strong> eat fish.</p>
+          </div>
+          <div class="bg-white p-3 rounded-xl border border-teal-100">
+            <span class="text-xs font-extrabold uppercase text-sky-600">❓ Question (?)</span>
+            <p class="mt-1 font-medium text-slate-700"><strong>Are you going to</strong> play?</p>
+            <p class="font-medium text-slate-700">→ Yes, I <strong>am</strong>. / No, I<strong>'m not</strong>.</p>
+            <p class="font-medium text-slate-700"><strong>Is she going to</strong> sing?</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 10 Practice Sentences -->
+      <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200 space-y-4">
+        <h3 class="text-lg font-bold text-slate-800">Practice: Complete the sentences with <em>going to</em></h3>
+        <p class="text-xs sm:text-sm text-slate-500">Don't forget <strong>am / is / are</strong>! Short forms (like <em>isn't, aren't, I'm</em>) and long forms (<em>is not, are not, I am</em>) are both okay.</p>
+
+        <div id="goingto-list" class="space-y-3.5"></div>
+
+        <div class="pt-2">
+          <button onclick="checkGoingTo()" class="px-5 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-bold text-sm shadow-sm transition">
+            ✅ Check All Answers
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- MODULE 4: GRAMMAR - SIMPLE PAST (IRREGULAR VERBS)         -->
+    <!-- ========================================================= -->
+    <section id="sec-past" class="module-section hidden fade-in space-y-6">
+      <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-teal-100">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+          <h2 class="text-xl font-extrabold text-teal-900">4. Simple Past: Irregular Verbs ⏪</h2>
+          <span class="text-xs font-bold bg-teal-100 text-teal-800 px-3 py-1 rounded-full">13 Points Total</span>
+        </div>
+        <p class="text-slate-600 text-sm sm:text-base">
+          You already know the irregular verbs! Let's train your speed and use them in a school story.
+        </p>
+      </div>
+
+      <!-- Part A: Quick Verb Recall -->
+      <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="text-lg font-bold text-slate-800">Part A: Quick Irregular Verb Check</h3>
+          <button onclick="shufflePastVerbs()" class="text-xs font-bold px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 transition">
+            🔀 New Verbs
+          </button>
+        </div>
+        <div id="past-verbs-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3"></div>
+        <button onclick="checkPastVerbs()" class="px-5 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-bold text-sm shadow-sm transition">
+          ✅ Check Verbs
+        </button>
+      </div>
+
+      <!-- Part B: Yesterday at School Story -->
+      <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200 space-y-4">
+        <h3 class="text-lg font-bold text-slate-800">Part B: Story – Yesterday at Plymstock School</h3>
+        <p class="text-xs sm:text-sm text-slate-500">Write the <strong>Simple Past</strong> form of the verb in brackets ( ).</p>
+
+        <div class="bg-amber-50/60 border border-amber-200 rounded-2xl p-4 sm:p-6 text-base leading-loose text-slate-800" id="past-story-box">
+          Yesterday <input type="text" data-past-story="was" placeholder="(be)" class="past-story-input w-28 px-2.5 py-1 mx-1 rounded-lg border border-slate-300 bg-white font-bold text-teal-800 text-center focus:outline-none focus:border-teal-500" /> a busy day at school!
+          In the morning, I <input type="text" data-past-story="got" placeholder="(get)" class="past-story-input w-28 px-2.5 py-1 mx-1 rounded-lg border border-slate-300 bg-white font-bold text-teal-800 text-center focus:outline-none focus:border-teal-500" /> up at 6:30 and put on my uniform.
+          Then I <input type="text" data-past-story="went" placeholder="(go)" class="past-story-input w-28 px-2.5 py-1 mx-1 rounded-lg border border-slate-300 bg-white font-bold text-teal-800 text-center focus:outline-none focus:border-teal-500" /> to the bus stop and <input type="text" data-past-story="met" placeholder="(meet)" class="past-story-input w-28 px-2.5 py-1 mx-1 rounded-lg border border-slate-300 bg-white font-bold text-teal-800 text-center focus:outline-none focus:border-teal-500" /> my friend Leo.
+          At 12:30, we <input type="text" data-past-story="had" placeholder="(have)" class="past-story-input w-28 px-2.5 py-1 mx-1 rounded-lg border border-slate-300 bg-white font-bold text-teal-800 text-center focus:outline-none focus:border-teal-500" /> lunch in The Galley. I <input type="text" data-past-story="ate" placeholder="(eat)" class="past-story-input w-28 px-2.5 py-1 mx-1 rounded-lg border border-slate-300 bg-white font-bold text-teal-800 text-center focus:outline-none focus:border-teal-500" /> pasta and <input type="text" data-past-story="drank" placeholder="(drink)" class="past-story-input w-28 px-2.5 py-1 mx-1 rounded-lg border border-slate-300 bg-white font-bold text-teal-800 text-center focus:outline-none focus:border-teal-500" /> apple juice.
+          After school, Lucy <input type="text" data-past-story="sang" placeholder="(sing)" class="past-story-input w-28 px-2.5 py-1 mx-1 rounded-lg border border-slate-300 bg-white font-bold text-teal-800 text-center focus:outline-none focus:border-teal-500" /> a Queen song at the musical auditions! Everyone loved it.
+        </div>
+
+        <div id="past-story-feedback" class="hidden text-sm font-semibold p-3 rounded-xl"></div>
+
+        <button onclick="checkPastStory()" class="px-5 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-bold text-sm shadow-sm transition">
+          ✅ Check Story
+        </button>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- MODULE 5: WRITE LONGER TEXTS (TEXT PRODUCTION HELPER)     -->
+    <!-- ========================================================= -->
+    <section id="sec-writing" class="module-section hidden fade-in space-y-6">
+      <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-teal-100">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+          <h2 class="text-xl font-extrabold text-teal-900">5. How to Write Longer &amp; Better Texts ✍️</h2>
+          <span class="text-xs font-bold bg-amber-100 text-amber-800 px-3 py-1 rounded-full">Class Test Super-Power!</span>
+        </div>
+        <p class="text-slate-600 text-sm sm:text-base">
+          Are your English texts often too short? Use these <strong>4 easy tricks</strong> to make your text longer, clearer, and much more interesting!
+        </p>
+      </div>
+
+      <!-- 4 Easy Tips Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 space-y-2">
+          <div class="flex items-center gap-2">
+            <span class="w-7 h-7 rounded-full bg-teal-600 text-white font-extrabold text-sm flex items-center justify-center">1</span>
+            <h3 class="font-bold text-slate-800">Add Details: When? Where? With who?</h3>
+          </div>
+          <p class="text-xs text-rose-600 font-semibold">❌ Too short: <em>I played football.</em></p>
+          <p class="text-xs text-emerald-700 font-semibold">✅ Better: <em><strong>After school</strong>, I played football <strong>with my friend Sam in the park</strong>.</em></p>
+        </div>
+
+        <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 space-y-2">
+          <div class="flex items-center gap-2">
+            <span class="w-7 h-7 rounded-full bg-teal-600 text-white font-extrabold text-sm flex items-center justify-center">2</span>
+            <h3 class="font-bold text-slate-800">Say How You Feel!</h3>
+          </div>
+          <p class="text-xs text-slate-600">Tell the reader your feelings! Use words like:</p>
+          <div class="flex flex-wrap gap-1.5 pt-1">
+            <span class="px-2.5 py-1 bg-amber-50 border border-amber-200 rounded-lg text-xs font-bold text-amber-900">😊 happy</span>
+            <span class="px-2.5 py-1 bg-amber-50 border border-amber-200 rounded-lg text-xs font-bold text-amber-900">🤩 excited</span>
+            <span class="px-2.5 py-1 bg-amber-50 border border-amber-200 rounded-lg text-xs font-bold text-amber-900">😬 a bit nervous</span>
+            <span class="px-2.5 py-1 bg-amber-50 border border-amber-200 rounded-lg text-xs font-bold text-amber-900">😴 tired</span>
+            <span class="px-2.5 py-1 bg-amber-50 border border-amber-200 rounded-lg text-xs font-bold text-amber-900">😱 scared</span>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 space-y-2">
+          <div class="flex items-center gap-2">
+            <span class="w-7 h-7 rounded-full bg-teal-600 text-white font-extrabold text-sm flex items-center justify-center">3</span>
+            <h3 class="font-bold text-slate-800">Use Linking Words (Glue Words!)</h3>
+          </div>
+          <p class="text-xs text-slate-600">Connect two short sentences into one great sentence:</p>
+          <div class="flex flex-wrap gap-1.5 pt-1 text-xs font-bold">
+            <span class="px-2 py-1 bg-sky-100 text-sky-900 rounded-lg">and (und)</span>
+            <span class="px-2 py-1 bg-sky-100 text-sky-900 rounded-lg">but (aber)</span>
+            <span class="px-2 py-1 bg-sky-100 text-sky-900 rounded-lg">because (weil)</span>
+            <span class="px-2 py-1 bg-sky-100 text-sky-900 rounded-lg">so (deshalb)</span>
+            <span class="px-2 py-1 bg-sky-100 text-sky-900 rounded-lg">then (dann)</span>
+            <span class="px-2 py-1 bg-sky-100 text-sky-900 rounded-lg">after that (danach)</span>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 space-y-2">
+          <div class="flex items-center gap-2">
+            <span class="w-7 h-7 rounded-full bg-teal-600 text-white font-extrabold text-sm flex items-center justify-center">4</span>
+            <h3 class="font-bold text-slate-800">Mix Past &amp; Future!</h3>
+          </div>
+          <p class="text-xs text-slate-600 leading-relaxed">
+            First write what happened yesterday (<strong>Simple Past</strong>: <em>went, had, saw, got</em>).<br/>
+            Then write what your plans are (<strong>going to</strong>: <em>I am going to...</em>).
+          </p>
+        </div>
+      </div>
+
+      <!-- Interactive Warm-Up: Sentence Stretcher -->
+      <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200 space-y-4">
+        <h3 class="text-lg font-bold text-slate-800">Warm-Up: Stretch a Short Sentence!</h3>
+        <p class="text-sm text-slate-600">Click the building blocks below to make this boring sentence long and interesting:</p>
+
+        <div class="p-4 rounded-xl bg-slate-100 border border-slate-200 font-medium text-slate-800 text-base">
+          <span id="stretcher-output">I went to the canteen.</span>
+        </div>
+
+        <div class="flex flex-wrap gap-2">
+          <button onclick="toggleStretch('when')" id="btn-stretch-when" class="px-3 py-1.5 rounded-xl border border-teal-300 bg-teal-50 hover:bg-teal-100 text-teal-900 text-xs font-bold transition">
+            ➕ Add WHEN (At 12:30,)
+          </button>
+          <button onclick="toggleStretch('who')" id="btn-stretch-who" class="px-3 py-1.5 rounded-xl border border-teal-300 bg-teal-50 hover:bg-teal-100 text-teal-900 text-xs font-bold transition">
+            ➕ Add WITH WHO (with my friend Maya)
+          </button>
+          <button onclick="toggleStretch('because')" id="btn-stretch-because" class="px-3 py-1.5 rounded-xl border border-sky-300 bg-sky-50 hover:bg-sky-100 text-sky-900 text-xs font-bold transition">
+            ➕ Add BECAUSE + FEELING (because I was very hungry)
+          </button>
+          <button onclick="toggleStretch('then')" id="btn-stretch-then" class="px-3 py-1.5 rounded-xl border border-amber-300 bg-amber-50 hover:bg-amber-100 text-amber-900 text-xs font-bold transition">
+            ➕ Add THEN + WHAT HAPPENED (and then we ate hot pizza!)
+          </button>
+        </div>
+      </div>
+
+      <!-- Interactive Writing Studio -->
+      <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <h3 class="text-lg font-bold text-slate-800">Writing Studio: Practice for the Class Test</h3>
+          <div class="flex gap-2">
+            <button onclick="selectWritingPrompt(1)" id="prompt-btn-1" class="px-3 py-1.5 rounded-xl bg-teal-600 text-white text-xs font-bold transition">
+              Topic 1: School &amp; Weekend
+            </button>
+            <button onclick="selectWritingPrompt(2)" id="prompt-btn-2" class="px-3 py-1.5 rounded-xl bg-slate-100 text-slate-700 hover:bg-slate-200 text-xs font-bold transition">
+              Topic 2: Musical Auditions
+            </button>
+          </div>
+        </div>
+
+        <!-- Prompt Box -->
+        <div id="writing-prompt-box" class="bg-teal-50 border border-teal-200 rounded-xl p-4 text-sm text-teal-950 space-y-1">
+          <p class="font-bold">📝 Topic 1: Yesterday at School &amp; Your Weekend Plans</p>
+          <p>Write a text (at least 50 words). Tell about:</p>
+          <ul class="list-disc list-inside text-xs sm:text-sm space-y-0.5 text-teal-900">
+            <li>What you did at school yesterday (use <strong>Simple Past</strong>: <em>got up, went, had, ate, saw...</em>)</li>
+            <li>How you felt (<em>happy, tired, nervous...</em>)</li>
+            <li>What you are going to do this weekend (use <strong>going to</strong>)</li>
+          </ul>
+        </div>
+
+        <!-- Click-to-Insert Linking Words Toolbar -->
+        <div class="space-y-1.5">
+          <span class="text-xs font-bold text-slate-500 uppercase tracking-wider">Click to add a linking word into your text:</span>
+          <div class="flex flex-wrap gap-1.5">
+            <button onclick="insertLinker('and')" class="px-3 py-1.5 rounded-lg bg-sky-100 hover:bg-sky-200 text-sky-900 text-xs font-bold transition">+ and</button>
+            <button onclick="insertLinker('but')" class="px-3 py-1.5 rounded-lg bg-sky-100 hover:bg-sky-200 text-sky-900 text-xs font-bold transition">+ but</button>
+            <button onclick="insertLinker('because')" class="px-3 py-1.5 rounded-lg bg-sky-100 hover:bg-sky-200 text-sky-900 text-xs font-bold transition">+ because</button>
+            <button onclick="insertLinker('so')" class="px-3 py-1.5 rounded-lg bg-sky-100 hover:bg-sky-200 text-sky-900 text-xs font-bold transition">+ so</button>
+            <button onclick="insertLinker('Then')" class="px-3 py-1.5 rounded-lg bg-sky-100 hover:bg-sky-200 text-sky-900 text-xs font-bold transition">+ Then</button>
+            <button onclick="insertLinker('After that,')" class="px-3 py-1.5 rounded-lg bg-sky-100 hover:bg-sky-200 text-sky-900 text-xs font-bold transition">+ After that,</button>
+            <button onclick="insertLinker('I am going to')" class="px-3 py-1.5 rounded-lg bg-emerald-100 hover:bg-emerald-200 text-emerald-900 text-xs font-bold transition">+ I am going to</button>
+          </div>
+        </div>
+
+        <!-- Textarea -->
+        <textarea id="student-essay" oninput="analyzeEssay()" rows="7" placeholder="Start writing here... Example: Yesterday I got up at 6:30 and got ready for school..." class="w-full p-4 rounded-2xl border-2 border-slate-200 focus:border-teal-500 focus:outline-none text-slate-800 text-base leading-relaxed"></textarea>
+
+        <!-- Live Word Counter & Linking Word Badges -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-slate-50 p-3.5 rounded-xl border border-slate-200">
+          <div class="flex items-center gap-3">
+            <span class="text-sm font-bold text-slate-700">Words: <span id="word-count" class="text-lg text-teal-700 font-extrabold">0</span> / 50+</span>
+            <span id="word-badge" class="text-xs font-bold px-2.5 py-1 rounded-full bg-slate-200 text-slate-700">Keep writing! ✍️</span>
+          </div>
+          <div class="flex flex-wrap items-center gap-1.5 text-xs">
+            <span class="font-bold text-slate-500">Linking words used:</span>
+            <span id="detected-linkers" class="font-semibold text-sky-700">None yet — try using <em>and, because, then</em>!</span>
+          </div>
+        </div>
+
+        <!-- Interactive Self-Check Checklist -->
+        <div class="bg-amber-50/70 border border-amber-200 rounded-xl p-4 space-y-2">
+          <p class="text-sm font-bold text-amber-950">🔎 My Text Check (Click to check your own text!):</p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs sm:text-sm text-slate-700">
+            <label class="flex items-center gap-2 cursor-pointer">
+              <input type="checkbox" id="chk-words" class="w-4 h-4 accent-teal-600 rounded" />
+              <span>I wrote <strong>50 words or more</strong>.</span>
+            </label>
+            <label class="flex items-center gap-2 cursor-pointer">
+              <input type="checkbox" id="chk-linkers" class="w-4 h-4 accent-teal-600 rounded" />
+              <span>I used at least <strong>3 linking words</strong> (<em>and, because, then...</em>).</span>
+            </label>
+            <label class="flex items-center gap-2 cursor-pointer">
+              <input type="checkbox" id="chk-past" class="w-4 h-4 accent-teal-600 rounded" />
+              <span>I used <strong>Simple Past</strong> verbs (<em>went, had, was...</em>).</span>
+            </label>
+            <label class="flex items-center gap-2 cursor-pointer">
+              <input type="checkbox" id="chk-future" class="w-4 h-4 accent-teal-600 rounded" />
+              <span>I used <strong>going to</strong> for future plans.</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Model Text Toggle & Copy Button -->
+        <div class="flex flex-wrap gap-3 pt-1">
+          <button onclick="toggleExampleText()" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs sm:text-sm font-bold transition">
+            👀 Show / Hide Example Text
+          </button>
+          <button onclick="copyStudentText()" class="px-4 py-2 rounded-xl border border-slate-300 hover:bg-slate-50 text-slate-700 text-xs sm:text-sm font-bold transition">
+            📋 Copy My Text
+          </button>
+        </div>
+
+        <div id="example-text-box" class="hidden bg-emerald-50 border border-emerald-200 rounded-xl p-4 text-sm text-emerald-950 space-y-2 leading-relaxed">
+          <p class="text-xs font-extrabold uppercase text-emerald-700">🌟 Example Text (78 words):</p>
+          <p id="example-text-content">
+            Yesterday I <mark class="bg-amber-200 px-1 rounded">got</mark> up at 6:30 <strong>and</strong> I <mark class="bg-amber-200 px-1 rounded">put</mark> on my school uniform. At school, we <mark class="bg-amber-200 px-1 rounded">had</mark> five lessons. At lunchtime, I <mark class="bg-amber-200 px-1 rounded">went</mark> to the canteen with my best friend Sam <strong>because</strong> we were very hungry. We <mark class="bg-amber-200 px-1 rounded">ate</mark> pizza, <strong>and</strong> it was delicious! <strong>After that</strong>, I <mark class="bg-amber-200 px-1 rounded">was</mark> a bit tired, <strong>so</strong> I <mark class="bg-amber-200 px-1 rounded">went</mark> home. This weekend, I <mark class="bg-sky-200 px-1 rounded">am going to</mark> play basketball with Justin <strong>and</strong> we <mark class="bg-sky-200 px-1 rounded">are going to</mark> watch a cool film!
+          </p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="bg-white border-t border-slate-200 py-4 text-center text-xs text-slate-500">
+    Unit 2: School Life • Grade 6 English Practice App • Keep going, you've got this! 🌟
+  </footer>
+
+  <script>
+    // =========================================================================
+    // STATE & SCORE TRACKING
+    // =========================================================================
+    const scores = {
+      listening: {}, // key -> 1 or 0
+      vocabGaps: {},
+      vocabEr: {},
+      vocabPairs: {},
+      goingTo: {},
+      pastVerbs: {},
+      pastStory: 0
+    };
+
+    const MAX_POINTS = 45; // 8 listening + 14 vocab + 10 going-to + 13 simple past
+
+    function updateGlobalScore() {
+      let total = 0;
+      Object.values(scores.listening).forEach(v => total += v);
+      Object.values(scores.vocabGaps).forEach(v => total += v);
+      Object.values(scores.vocabEr).forEach(v => total += v);
+      Object.values(scores.vocabPairs).forEach(v => total += v);
+      Object.values(scores.goingTo).forEach(v => total += v);
+      Object.values(scores.pastVerbs).forEach(v => total += v);
+      total += scores.pastStory;
+
+      document.getElementById('total-score').textContent = total;
+      document.getElementById('total-max').textContent = MAX_POINTS;
+      const pct = Math.min(100, Math.round((total / MAX_POINTS) * 100));
+      document.getElementById('total-progress-bar').style.width = pct + '%';
+      document.getElementById('total-percent').textContent = pct + '%';
+    }
+
+    function showToast(msg, icon = '💡') {
+      const box = document.getElementById('toast-box');
+      document.getElementById('toast-icon').textContent = icon;
+      document.getElementById('toast-text').textContent = msg;
+      box.classList.remove('hidden');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => box.classList.add('hidden'), 3200);
+    }
+
+    // =========================================================================
+    // TAB NAVIGATION
+    // =========================================================================
+    function switchTab(tabName) {
+      stopAudio();
+      document.querySelectorAll('.module-section').forEach(sec => sec.classList.add('hidden'));
+      document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+
+      document.getElementById('sec-' + tabName).classList.remove('hidden');
+      document.getElementById('tab-' + tabName).classList.add('active');
+    }
+
+    // =========================================================================
+    // MODULE 1: LISTENING COMPREHENSION (SPEECH SYNTHESIS + QUESTIONS)
+    // =========================================================================
+    const audioScripts = {
+      1: "Sam: Hi Lucy! Hi Leo! Sorry, I didn't hear the doorbell. I still have my earphones in! Lucy: Guess what! I'm going to sing a Queen song at the auditions today. Sam: What auditions? Lucy: At the School Show Club. They're going to do a musical this year: We Will Rock You! The auditions are after school at 4 p.m. in the auditorium. I'm a bit nervous. Sam: You have a great voice! Look at Leo, he's dancing! Leo, you should come to the auditions with Lucy. Sam: I'm not going to join a new club. I'm going to stay with basketball, and Justin is going to start basketball too.",
+      2: "Maya: Hi! Welcome to Plymstock School. Every morning, students get ready for school and put on their school uniform. First, we queue in front of the classroom till the teacher arrives. At registration, the teacher calls out our names to check who is at school. We have five lessons every day. At lunchtime, we go to the canteen. Our canteen is called The Galley. Today I had pizza, and it was great! After school today, Sam and Justin aren't going to have fish and chips. They're going to have a pizza! And on Saturday, I'm going to phone Abby and watch a film."
+    };
+
+    const listeningQuestions = {
+      1: [
+        {
+          id: 'l1_1',
+          q: '1. Why did Sam not hear the doorbell?',
+          options: ['He was sleeping.', 'He still had his earphones in.', 'He was in the canteen.'],
+          correct: 1,
+          explanation: 'Sam says: "I still have my earphones in!"'
+        },
+        {
+          id: 'l1_2',
+          q: '2. What is Lucy going to do at the auditions today?',
+          options: ['She is going to dance.', 'She is going to play basketball.', 'She is going to sing a Queen song.'],
+          correct: 2,
+          explanation: 'Lucy says: "I\'m going to sing a Queen song at the auditions today."'
+        },
+        {
+          id: 'l1_3',
+          q: '3. How does Lucy feel about the auditions?',
+          options: ['She is a bit nervous.', 'She is angry.', 'She is scared of Sam.'],
+          correct: 0,
+          explanation: 'Lucy says: "I\'m a bit nervous."'
+        },
+        {
+          id: 'l1_4',
+          q: '4. What is Sam going to do?',
+          options: ['He is going to join the School Show Club.', 'He is going to stay with basketball.', 'He is going to sing with Lucy.'],
+          correct: 1,
+          explanation: 'Sam says: "I\'m not going to join a new club. I\'m going to stay with basketball."'
+        }
+      ],
+      2: [
+        {
+          id: 'l2_1',
+          q: '1. What happens at registration?',
+          options: ['Students eat lunch.', 'The teacher calls out names.', 'Students play music.'],
+          correct: 1,
+          explanation: 'At registration, the teacher calls out names to check who is at school.'
+        },
+        {
+          id: 'l2_2',
+          q: '2. How many lessons do students at Plymstock have every day?',
+          options: ['Four lessons', 'Five lessons', 'Six lessons'],
+          correct: 1,
+          explanation: 'Maya says: "We have five lessons every day."'
+        },
+        {
+          id: 'l2_3',
+          q: '3. What is the name of the school canteen?',
+          options: ['The Galley', 'The Auditorium', 'Plymstock Club'],
+          correct: 0,
+          explanation: 'Maya says: "Our canteen is called The Galley."'
+        },
+        {
+          id: 'l2_4',
+          q: '4. What are Sam and Justin going to eat after school?',
+          options: ['Fish and chips', 'A pizza', 'Sandwiches'],
+          correct: 1,
+          explanation: 'They aren\'t going to have fish and chips. They\'re going to have a pizza!'
+        }
+      ]
+    };
+
+    function playAudio(trackId, rate) {
+      if (!('speechSynthesis' in window)) {
+        showToast('Your browser has no audio voice. Click "Show/Hide Text" to read!', '📄');
+        document.getElementById('transcript-' + trackId).classList.remove('hidden');
+        return;
+      }
+      stopAudio();
+      const utterance = new SpeechSynthesisUtterance(audioScripts[trackId]);
+      utterance.lang = 'en-GB';
+      utterance.rate = rate;
+
+      const voices = window.speechSynthesis.getVoices();
+      const enVoice = voices.find(v => v.lang.includes('en-GB')) || voices.find(v => v.lang.includes('en'));
+      if (enVoice) utterance.voice = enVoice;
+
+      const statusEl = document.getElementById('audio-status-' + trackId);
+      statusEl.classList.remove('hidden');
+      utterance.onend = () => statusEl.classList.add('hidden');
+      utterance.onerror = () => statusEl.classList.add('hidden');
+
+      window.speechSynthesis.speak(utterance);
+    }
+
+    function stopAudio() {
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+      }
+      document.getElementById('audio-status-1')?.classList.add('hidden');
+      document.getElementById('audio-status-2')?.classList.add('hidden');
+    }
+
+    function toggleTranscript(trackId) {
+      document.getElementById('transcript-' + trackId).classList.toggle('hidden');
+    }
+
+    function renderListeningQuestions() {
+      [1, 2].forEach(trackId => {
+        const container = document.getElementById(`listening-q${trackId}-container`);
+        container.innerHTML = '';
+        listeningQuestions[trackId].forEach(item => {
+          const card = document.createElement('div');
+          card.className = 'p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2';
+          card.innerHTML = `
+            <p class="font-bold text-slate-800 text-sm sm:text-base">${item.q}</p>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+              ${item.options.map((opt, idx) => `
+                <button onclick="answerListening('${item.id}', ${idx}, ${item.correct}, this)"
+                  class="l-btn-${item.id} text-left px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-teal-50 text-xs sm:text-sm font-medium transition">
+                  ${opt}
+                </button>
+              `).join('')}
+            </div>
+            <p id="fb-${item.id}" class="hidden text-xs font-semibold pt-1"></p>
+          `;
+          container.appendChild(card);
+        });
+      });
+    }
+
+    function answerListening(qId, chosenIdx, correctIdx, btnEl) {
+      const buttons = document.querySelectorAll('.l-btn-' + qId);
+      buttons.forEach(b => {
+        b.classList.remove('bg-emerald-100', 'border-emerald-500', 'text-emerald-900', 'bg-rose-100', 'border-rose-500', 'text-rose-900');
+      });
+
+      const fb = document.getElementById('fb-' + qId);
+      const allQs = [...listeningQuestions[1], ...listeningQuestions[2]];
+      const qObj = allQs.find(x => x.id === qId);
+
+      fb.classList.remove('hidden', 'text-emerald-700', 'text-rose-700');
+      if (chosenIdx === correctIdx) {
+        btnEl.classList.add('bg-emerald-100', 'border-emerald-500', 'text-emerald-900');
+        fb.textContent = '✅ Great job! ' + qObj.explanation;
+        fb.classList.add('text-emerald-700');
+        scores.listening[qId] = 1;
+      } else {
+        btnEl.classList.add('bg-rose-100', 'border-rose-500', 'text-rose-900');
+        fb.textContent = '❌ Not quite. Listen again or check the text!';
+        fb.classList.add('text-rose-700');
+        scores.listening[qId] = 0;
+      }
+      updateGlobalScore();
+    }
+
+    // =========================================================================
+    // MODULE 2: VOCABULARY
+    // =========================================================================
+    const vocabGapWords = ['canteen', 'uniform', 'queue', 'nervous', 'earphones', 'mistake'];
+    const vocabGapSentences = [
+      { id: 'vg1', before: '1. At Plymstock, all students have to wear a school ', after: '.', answer: 'uniform' },
+      { id: 'vg2', before: '2. Students ', after: ' in front of the classroom until the teacher arrives.', answer: 'queue' },
+      { id: 'vg3', before: '3. At lunchtime, we eat hot food in the ', after: '.', answer: 'canteen' },
+      { id: 'vg4', before: '4. Sam didn\'t hear the doorbell because he had his ', after: ' in.', answer: 'earphones' },
+      { id: 'vg5', before: '5. Lucy is a bit ', after: ' before she sings at the auditions.', answer: 'nervous' },
+      { id: 'vg6', before: '6. Don\'t worry if you make a ', after: ' — just try again!', answer: 'mistake' }
+    ];
+
+    let selectedBankWord = null;
+    const placedGapWords = {};
+
+    function renderVocabGaps() {
+      const bank = document.getElementById('vocab-word-bank');
+      const usedValues = Object.values(placedGapWords);
+      bank.innerHTML = vocabGapWords.map(w => {
+        const isUsed = usedValues.includes(w);
+        const isSelected = selectedBankWord === w;
+        return `
+          <button onclick="selectWordBank('${w}')" ${isUsed ? 'disabled' : ''}
+            class="px-3.5 py-1.5 rounded-xl text-sm font-bold transition ${
+              isUsed
+                ? 'bg-slate-200 text-slate-400 cursor-not-allowed line-through'
+                : isSelected
+                  ? 'bg-teal-600 text-white ring-2 ring-teal-400 shadow-sm'
+                  : 'bg-white text-sky-900 border border-sky-300 hover:bg-sky-100'
+            }">
+            ${w}
+          </button>
+        `;
+      }).join('');
+
+      const list = document.getElementById('vocab-gap-list');
+      list.innerHTML = vocabGapSentences.map(item => {
+        const val = placedGapWords[item.id] || '________';
+        return `
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 text-sm sm:text-base flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span>${item.before}</span>
+              <button onclick="placeWordInGap('${item.id}')" id="gap-slot-${item.id}"
+                class="px-3 py-1 mx-1 rounded-lg font-bold border-2 border-dashed ${
+                  placedGapWords[item.id]
+                    ? 'bg-sky-100 border-sky-400 text-sky-900'
+                    : 'bg-white border-slate-300 text-slate-400 hover:border-teal-400'
+                }">
+                ${val}
+              </button>
+              <span>${item.after}</span>
+            </div>
+            <span id="vg-fb-${item.id}" class="text-xs font-bold"></span>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function selectWordBank(word) {
+      selectedBankWord = (selectedBankWord === word) ? null : word;
+      renderVocabGaps();
+    }
+
+    function placeWordInGap(gapId) {
+      if (selectedBankWord) {
+        placedGapWords[gapId] = selectedBankWord;
+        selectedBankWord = null;
+        renderVocabGaps();
+      } else if (placedGapWords[gapId]) {
+        delete placedGapWords[gapId];
+        renderVocabGaps();
+      } else {
+        showToast('Click a word in the blue box first!', '👆');
+      }
+    }
+
+    function checkVocabGaps() {
+      vocabGapSentences.forEach(item => {
+        const fb = document.getElementById('vg-fb-' + item.id);
+        const slot = document.getElementById('gap-slot-' + item.id);
+        const chosen = placedGapWords[item.id];
+        if (!chosen) {
+          fb.textContent = '⚠️ Empty';
+          fb.className = 'text-xs font-bold text-amber-600';
+          scores.vocabGaps[item.id] = 0;
+        } else if (chosen === item.answer) {
+          fb.textContent = '✅ Correct!';
+          fb.className = 'text-xs font-bold text-emerald-600';
+          slot.classList.add('bg-emerald-100', 'border-emerald-500', 'text-emerald-900');
+          scores.vocabGaps[item.id] = 1;
+        } else {
+          fb.textContent = '❌ Try another word';
+          fb.className = 'text-xs font-bold text-rose-600';
+          slot.classList.add('bg-rose-100', 'border-rose-500', 'text-rose-900');
+          scores.vocabGaps[item.id] = 0;
+        }
+      });
+      updateGlobalScore();
+    }
+
+    function resetVocabGaps() {
+      Object.keys(placedGapWords).forEach(k => delete placedGapWords[k]);
+      selectedBankWord = null;
+      scores.vocabGaps = {};
+      renderVocabGaps();
+      updateGlobalScore();
+    }
+
+    // Part B: Verb -> Person (-er)
+    const erItems = [
+      { id: 'er1', verb: 'sing', hint: 'singen → Sänger/in', answer: 'singer' },
+      { id: 'er2', verb: 'dance', hint: 'tanzen → Tänzer/in', answer: 'dancer' },
+      { id: 'er3', verb: 'run', hint: 'laufen → Läufer/in (double n!)', answer: 'runner' },
+      { id: 'er4', verb: 'shop', hint: 'einkaufen → Käufer/in (double p!)', answer: 'shopper' }
+    ];
+
+    function renderVocabEr() {
+      const box = document.getElementById('vocab-er-list');
+      box.innerHTML = erItems.map(item => `
+        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between gap-2">
+          <div>
+            <span class="font-bold text-slate-800">(to) ${item.verb}</span>
+            <span class="block text-xs text-slate-500">${item.hint}</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <input type="text" id="input-${item.id}" placeholder="person..." class="w-28 px-3 py-1.5 rounded-lg border border-slate-300 text-sm font-bold text-slate-800 focus:outline-none focus:border-teal-500" />
+            <span id="fb-${item.id}" class="text-sm font-bold w-6 text-center"></span>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function checkVocabEr() {
+      erItems.forEach(item => {
+        const val = document.getElementById('input-' + item.id).value.trim().toLowerCase();
+        const fb = document.getElementById('fb-' + item.id);
+        if (val === item.answer) {
+          fb.textContent = '✅';
+          scores.vocabEr[item.id] = 1;
+        } else {
+          fb.textContent = '❌';
+          scores.vocabEr[item.id] = 0;
+        }
+      });
+      updateGlobalScore();
+    }
+
+    // Part C: Tricky Pairs
+    const trickyPairs = [
+      {
+        id: 'tp1',
+        sentence: '1. The ghost film was very ______, so I was ______!',
+        options: ['scary / scared', 'scared / scary'],
+        correct: 0,
+        tip: 'A thing/film is scary (gruselig). A person is scared (verängstigt).'
+      },
+      {
+        id: 'tp2',
+        sentence: '2. Leo\'s dad is a very ______ man.',
+        options: ['large', 'tall'],
+        correct: 1,
+        tip: 'For people, buildings, and trees we use "tall" (not "large").'
+      },
+      {
+        id: 'tp3',
+        sentence: '3. Dad, that\'s not our car! ______ is green.',
+        options: ['Our', 'Ours'],
+        correct: 1,
+        tip: 'Without a noun after it, we use "Ours" (unseres).'
+      },
+      {
+        id: 'tp4',
+        sentence: '4. Hurry up! It\'s 6:30. ______ for school!',
+        options: ['Get ready', 'Get off'],
+        correct: 0,
+        tip: '"get ready for" = sich fertig machen für.'
+      }
+    ];
+
+    function renderTrickyPairs() {
+      const box = document.getElementById('vocab-pairs-list');
+      box.innerHTML = trickyPairs.map(item => `
+        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+          <p class="font-semibold text-slate-800 text-sm sm:text-base">${item.sentence}</p>
+          <div class="flex flex-wrap gap-2">
+            ${item.options.map((opt, idx) => `
+              <button onclick="answerTrickyPair('${item.id}', ${idx}, ${item.correct}, this)"
+                class="tp-btn-${item.id} px-4 py-1.5 rounded-xl border border-slate-300 bg-white hover:bg-teal-50 text-xs sm:text-sm font-bold transition">
+                ${opt}
+              </button>
+            `).join('')}
+          </div>
+          <p id="fb-${item.id}" class="hidden text-xs font-semibold"></p>
+        </div>
+      `).join('');
+    }
+
+    function answerTrickyPair(id, idx, correct, btn) {
+      document.querySelectorAll('.tp-btn-' + id).forEach(b => {
+        b.classList.remove('bg-emerald-100', 'border-emerald-500', 'text-emerald-900', 'bg-rose-100', 'border-rose-500', 'text-rose-900');
+      });
+      const fb = document.getElementById('fb-' + id);
+      const item = trickyPairs.find(x => x.id === id);
+      fb.classList.remove('hidden', 'text-emerald-700', 'text-rose-700');
+      if (idx === correct) {
+        btn.classList.add('bg-emerald-100', 'border-emerald-500', 'text-emerald-900');
+        fb.textContent = '✅ Yes! ' + item.tip;
+        fb.classList.add('text-emerald-700');
+        scores.vocabPairs[id] = 1;
+      } else {
+        btn.classList.add('bg-rose-100', 'border-rose-500', 'text-rose-900');
+        fb.textContent = '❌ Remember: ' + item.tip;
+        fb.classList.add('text-rose-700');
+        scores.vocabPairs[id] = 0;
+      }
+      updateGlobalScore();
+    }
+
+    // =========================================================================
+    // MODULE 3: GOING-TO FUTURE
+    // =========================================================================
+    const goingToItems = [
+      { id: 'gt1', prompt: '1. Lucy ________________________ (sing) a Queen song.', answers: ['is going to sing', "'s going to sing"] },
+      { id: 'gt2', prompt: '2. I ________________________ (join) the basketball club.', answers: ['am going to join', "'m going to join"] },
+      { id: 'gt3', prompt: '3. Sam and Justin ________________________ (not / have) fish and chips.', answers: ["aren't going to have", 'are not going to have'] },
+      { id: 'gt4', prompt: '4. Leo ________________________ (dance) at the auditions.', answers: ['is going to dance', "'s going to dance"] },
+      { id: 'gt5', prompt: '5. We ________________________ (watch) a film this evening.', answers: ['are going to watch', "'re going to watch"] },
+      { id: 'gt6', prompt: '6. Maya ________________________ (not / read) a book tonight.', answers: ["isn't going to read", 'is not going to read'] },
+      { id: 'gt7', prompt: '7. ________________________ (you / play) in the school team?', answers: ['are you going to play'] },
+      { id: 'gt8', prompt: '8. ________________________ (your mum / be) at home this afternoon?', answers: ['is your mum going to be'] },
+      { id: 'gt9', prompt: '9. They ________________________ (do) a musical this year.', answers: ['are going to do', "'re going to do"] },
+      { id: 'gt10', prompt: '10. I ________________________ (not / forget) my homework!', answers: ["am not going to forget", "'m not going to forget"] }
+    ];
+
+    function renderGoingTo() {
+      const list = document.getElementById('goingto-list');
+      list.innerHTML = goingToItems.map(item => `
+        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <label for="in-${item.id}" class="font-semibold text-slate-800 text-sm sm:text-base">${item.prompt}</label>
+            <input type="text" id="in-${item.id}" placeholder="Type here..."
+              class="w-full sm:w-64 px-3 py-1.5 rounded-xl border border-slate-300 bg-white font-bold text-teal-900 text-sm focus:outline-none focus:border-teal-500" />
+          </div>
+          <p id="fb-${item.id}" class="hidden text-xs font-semibold"></p>
+        </div>
+      `).join('');
+    }
+
+    function normalizeGrammar(str) {
+      return str.trim().toLowerCase().replace(/’/g, "'").replace(/\s+/g, ' ').replace(/[.?!]+$/, '');
+    }
+
+    function checkGoingTo() {
+      goingToItems.forEach(item => {
+        const raw = document.getElementById('in-' + item.id).value;
+        const clean = normalizeGrammar(raw);
+        const fb = document.getElementById('fb-' + item.id);
+        fb.classList.remove('hidden', 'text-emerald-700', 'text-rose-700', 'text-amber-700');
+
+        if (!clean) {
+          fb.textContent = '⚠️ Please write an answer first.';
+          fb.classList.add('text-amber-700');
+          scores.goingTo[item.id] = 0;
+          return;
+        }
+
+        if (item.answers.includes(clean)) {
+          fb.textContent = '✅ Super! Correct!';
+          fb.classList.add('text-emerald-700');
+          scores.goingTo[item.id] = 1;
+        } else {
+          // Helpful Grade 6 diagnostic hint
+          let hint = 'Check: am / is / are + going to + verb.';
+          if (!clean.includes('going to')) {
+            hint = 'Don\'t forget "going to"!';
+          } else if (!/(am|is|are|'m|'s|'re|isn't|aren't)/.test(clean)) {
+            hint = 'You forgot "am", "is", or "are" before "going to"!';
+          }
+          fb.textContent = `❌ ${hint} (Answer: ${item.answers[0]})`;
+          fb.classList.add('text-rose-700');
+          scores.goingTo[item.id] = 0;
+        }
+      });
+      updateGlobalScore();
+    }
+
+    // =========================================================================
+    // MODULE 4: SIMPLE PAST (IRREGULAR VERBS)
+    // =========================================================================
+    const allIrregularVerbs = [
+      { base: 'get', past: 'got', de: 'bekommen / werden' },
+      { base: 'go', past: 'went', de: 'gehen / fahren' },
+      { base: 'have', past: 'had', de: 'haben' },
+      { base: 'see', past: 'saw', de: 'sehen' },
+      { base: 'come', past: 'came', de: 'kommen' },
+      { base: 'do', past: 'did', de: 'tun / machen' },
+      { base: 'eat', past: 'ate', de: 'essen' },
+      { base: 'drink', past: 'drank', de: 'trinken' },
+      { base: 'sing', past: 'sang', de: 'singen' },
+      { base: 'write', past: 'wrote', de: 'schreiben' },
+      { base: 'meet', past: 'met', de: 'treffen' },
+      { base: 'find', past: 'found', de: 'finden' },
+      { base: 'take', past: 'took', de: 'nehmen' },
+      { base: 'hear', past: 'heard', de: 'hören' },
+      { base: 'read', past: 'read', de: 'lesen (spoken: /red/)' }
+    ];
+
+    let activePastVerbs = allIrregularVerbs.slice(0, 6);
+
+    function shufflePastVerbs() {
+      const shuffled = [...allIrregularVerbs].sort(() => Math.random() - 0.5);
+      activePastVerbs = shuffled.slice(0, 6);
+      scores.pastVerbs = {};
+      renderPastVerbs();
+      updateGlobalScore();
+    }
+
+    function renderPastVerbs() {
+      const grid = document.getElementById('past-verbs-grid');
+      grid.innerHTML = activePastVerbs.map((v, idx) => `
+        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between gap-2">
+          <div>
+            <span class="font-extrabold text-slate-800">${v.base}</span>
+            <span class="block text-xs text-slate-500">${v.de}</span>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <input type="text" id="pv-${idx}" placeholder="past..." class="w-24 px-2.5 py-1.5 rounded-lg border border-slate-300 text-sm font-bold text-teal-900 focus:outline-none focus:border-teal-500" />
+            <span id="pv-fb-${idx}" class="w-5 text-center text-sm font-bold"></span>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function checkPastVerbs() {
+      activePastVerbs.forEach((v, idx) => {
+        const val = document.getElementById('pv-' + idx).value.trim().toLowerCase();
+        const fb = document.getElementById('pv-fb-' + idx);
+        if (val === v.past) {
+          fb.textContent = '✅';
+          scores.pastVerbs[idx] = 1;
+        } else {
+          fb.textContent = '❌';
+          scores.pastVerbs[idx] = 0;
+        }
+      });
+      updateGlobalScore();
+    }
+
+    function checkPastStory() {
+      const inputs = document.querySelectorAll('.past-story-input');
+      let correctCount = 0;
+      inputs.forEach(inp => {
+        const expected = inp.dataset.pastStory;
+        const val = inp.value.trim().toLowerCase();
+        inp.classList.remove('border-emerald-500', 'bg-emerald-50', 'border-rose-500', 'bg-rose-50');
+        if (val === expected) {
+          inp.classList.add('border-emerald-500', 'bg-emerald-50');
+          correctCount++;
+        } else {
+          inp.classList.add('border-rose-500', 'bg-rose-50');
+        }
+      });
+
+      // Cap story points at 7 (8 blanks -> 7 points to keep clean 45 max)
+      scores.pastStory = Math.min(7, correctCount);
+      updateGlobalScore();
+
+      const fb = document.getElementById('past-story-feedback');
+      fb.classList.remove('hidden', 'bg-emerald-100', 'text-emerald-900', 'bg-amber-100', 'text-amber-900');
+      if (correctCount === inputs.length) {
+        fb.textContent = '🎉 Awesome! All 8 irregular verbs in the story are right: was, got, went, met, had, ate, drank, sang!';
+        fb.classList.add('bg-emerald-100', 'text-emerald-900');
+      } else {
+        fb.textContent = `You got ${correctCount} out of ${inputs.length} right! Check the red boxes (was, got, went, met, had, ate, drank, sang).`;
+        fb.classList.add('bg-amber-100', 'text-amber-900');
+      }
+    }
+
+    // =========================================================================
+    // MODULE 5: WRITE LONGER TEXTS HELPER
+    // =========================================================================
+    const stretchState = { when: false, who: false, because: false, then: false };
+
+    function toggleStretch(part) {
+      stretchState[part] = !stretchState[part];
+      const btn = document.getElementById('btn-stretch-' + part);
+      if (stretchState[part]) {
+        btn.classList.add('ring-2', 'ring-teal-600', 'bg-teal-200');
+      } else {
+        btn.classList.remove('ring-2', 'ring-teal-600', 'bg-teal-200');
+      }
+
+      let sentence = stretchState.when ? 'At 12:30, I went to the canteen' : 'I went to the canteen';
+      if (stretchState.who) sentence += ' with my friend Maya';
+      if (stretchState.because) sentence += ' because I was very hungry';
+      if (stretchState.then) sentence += ', and then we ate hot pizza!';
+      else sentence += '.';
+
+      document.getElementById('stretcher-output').textContent = sentence;
+    }
+
+    const writingPrompts = {
+      1: {
+        html: `
+          <p class="font-bold">📝 Topic 1: Yesterday at School &amp; Your Weekend Plans</p>
+          <p>Write a text (at least 50 words). Tell about:</p>
+          <ul class="list-disc list-inside text-xs sm:text-sm space-y-0.5 text-teal-900">
+            <li>What you did at school yesterday (use <strong>Simple Past</strong>: <em>got up, went, had, ate, saw...</em>)</li>
+            <li>How you felt (<em>happy, tired, nervous...</em>)</li>
+            <li>What you are going to do this weekend (use <strong>going to</strong>)</li>
+          </ul>
+        `,
+        example: `Yesterday I <mark class="bg-amber-200 px-1 rounded">got</mark> up at 6:30 <strong>and</strong> I <mark class="bg-amber-200 px-1 rounded">put</mark> on my school uniform. At school, we <mark class="bg-amber-200 px-1 rounded">had</mark> five lessons. At lunchtime, I <mark class="bg-amber-200 px-1 rounded">went</mark> to the canteen with my best friend Sam <strong>because</strong> we were very hungry. We <mark class="bg-amber-200 px-1 rounded">ate</mark> pizza, <strong>and</strong> it was delicious! <strong>After that</strong>, I <mark class="bg-amber-200 px-1 rounded">was</mark> a bit tired, <strong>so</strong> I <mark class="bg-amber-200 px-1 rounded">went</mark> home. This weekend, I <mark class="bg-sky-200 px-1 rounded">am going to</mark> play basketball with Justin <strong>and</strong> we <mark class="bg-sky-200 px-1 rounded">are going to</mark> watch a cool film!`
+      },
+      2: {
+        html: `
+          <p class="font-bold">🎭 Topic 2: The School Musical Auditions</p>
+          <p>Write a text (at least 50 words). Tell about:</p>
+          <ul class="list-disc list-inside text-xs sm:text-sm space-y-0.5 text-teal-900">
+            <li>What happened at the auditions after school (use <strong>Simple Past</strong>: <em>went, sang, danced, saw...</em>)</li>
+            <li>How Lucy and Leo felt (<em>nervous, excited, happy...</em>)</li>
+            <li>What they are going to do next week (use <strong>going to</strong>)</li>
+          </ul>
+        `,
+        example: `Yesterday after school, Lucy and Leo <mark class="bg-amber-200 px-1 rounded">went</mark> to the musical auditions in the auditorium. First, Lucy <mark class="bg-amber-200 px-1 rounded">was</mark> a bit nervous, <strong>but</strong> she <mark class="bg-amber-200 px-1 rounded">sang</mark> a Queen song very well! <strong>Then</strong> Leo <mark class="bg-amber-200 px-1 rounded">danced</mark> on the stage <strong>and</strong> everyone <mark class="bg-amber-200 px-1 rounded">was</mark> very happy. <strong>After that</strong>, they <mark class="bg-amber-200 px-1 rounded">got</mark> a part in the musical! Next week, they <mark class="bg-sky-200 px-1 rounded">are going to</mark> practise every afternoon <strong>because</strong> they want to be great!`
+      }
+    };
+
+    function selectWritingPrompt(num) {
+      document.getElementById('writing-prompt-box').innerHTML = writingPrompts[num].html;
+      document.getElementById('example-text-content').innerHTML = writingPrompts[num].example;
+
+      const btn1 = document.getElementById('prompt-btn-1');
+      const btn2 = document.getElementById('prompt-btn-2');
+      if (num === 1) {
+        btn1.className = 'px-3 py-1.5 rounded-xl bg-teal-600 text-white text-xs font-bold transition';
+        btn2.className = 'px-3 py-1.5 rounded-xl bg-slate-100 text-slate-700 hover:bg-slate-200 text-xs font-bold transition';
+      } else {
+        btn2.className = 'px-3 py-1.5 rounded-xl bg-teal-600 text-white text-xs font-bold transition';
+        btn1.className = 'px-3 py-1.5 rounded-xl bg-slate-100 text-slate-700 hover:bg-slate-200 text-xs font-bold transition';
+      }
+    }
+
+    function insertLinker(word) {
+      const ta = document.getElementById('student-essay');
+      const start = ta.selectionStart;
+      const end = ta.selectionEnd;
+      const text = ta.value;
+      const prefix = (start > 0 && text[start - 1] !== ' ' && text[start - 1] !== '\n') ? ' ' : '';
+      const insertion = prefix + word + ' ';
+      ta.value = text.slice(0, start) + insertion + text.slice(end);
+      ta.focus();
+      ta.selectionStart = ta.selectionEnd = start + insertion.length;
+      analyzeEssay();
+    }
+
+    function analyzeEssay() {
+      const text = document.getElementById('student-essay').value;
+      const words = text.trim().split(/\s+/).filter(Boolean);
+      const count = words.length;
+
+      document.getElementById('word-count').textContent = count;
+      const badge = document.getElementById('word-badge');
+
+      if (count === 0) {
+        badge.textContent = 'Keep writing! ✍️';
+        badge.className = 'text-xs font-bold px-2.5 py-1 rounded-full bg-slate-200 text-slate-700';
+      } else if (count < 30) {
+        badge.textContent = 'Good start! Add more details 💪';
+        badge.className = 'text-xs font-bold px-2.5 py-1 rounded-full bg-amber-100 text-amber-800';
+      } else if (count < 50) {
+        badge.textContent = 'Almost 50 words! Keep going 🚀';
+        badge.className = 'text-xs font-bold px-2.5 py-1 rounded-full bg-sky-100 text-sky-800';
+      } else if (count < 75) {
+        badge.textContent = 'Great length! (50+ words) 🌟';
+        badge.className = 'text-xs font-bold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800';
+      } else {
+        badge.textContent = 'Superstar writer! (75+ words) 🏆';
+        badge.className = 'text-xs font-bold px-2.5 py-1 rounded-full bg-teal-600 text-white';
+      }
+
+      // Auto-check the 50-word checkbox
+      document.getElementById('chk-words').checked = count >= 50;
+
+      // Detect linking words
+      const linkersToFind = ['and', 'but', 'because', 'so', 'then', 'after that'];
+      const lowerText = text.toLowerCase();
+      const found = linkersToFind.filter(l => new RegExp(`\\b${l}\\b`, 'i').test(lowerText));
+
+      const detectedEl = document.getElementById('detected-linkers');
+      if (found.length === 0) {
+        detectedEl.innerHTML = 'None yet — try using <em>and, because, then</em>!';
+      } else {
+        detectedEl.innerHTML = found.map(f => `<span class="px-2 py-0.5 bg-sky-200 text-sky-950 rounded-md font-bold">${f}</span>`).join(' ');
+      }
+      document.getElementById('chk-linkers').checked = found.length >= 3;
+    }
+
+    function toggleExampleText() {
+      document.getElementById('example-text-box').classList.toggle('hidden');
+    }
+
+    function copyStudentText() {
+      const ta = document.getElementById('student-essay');
+      if (!ta.value.trim()) {
+        showToast('Write a little bit first before copying!', '✍️');
+        return;
+      }
+      ta.select();
+      document.execCommand('copy');
+      showToast('Your text is copied! You can paste it anywhere.', '📋');
+    }
+
+    // =========================================================================
+    // INIT ON PAGE LOAD
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      renderListeningQuestions();
+      renderVocabGaps();
+      renderVocabEr();
+      renderTrickyPairs();
+      renderGoingTo();
+      renderPastVerbs();
+      updateGlobalScore();
+
+      // Preload speechSynthesis voices if available
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.getVoices();
+      }
+    });
+  </script>
+</body>
+</html>
